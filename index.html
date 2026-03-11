@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rapport GEO — Jöro Kaffé · Mars 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brown-deep:   #3D1F12;
+    --brown-mid:    #5C3020;
+    --terra:        #C4603A;
+    --terra-light:  #D4795A;
+    --cream:        #F5EDE3;
+    --beige:        #EDE0D0;
+    --beige-dark:   #D8C8B4;
+    --text-dark:    #2A1A0E;
+    --text-mid:     #5C4535;
+    --text-light:   #8C7060;
+    --white:        #FFFFFF;
+    --font-body:    'DM Sans', sans-serif;
+    --font-display: 'Playfair Display', serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--cream);
+    color: var(--text-dark);
+    font-size: 15px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--beige); }
+  ::-webkit-scrollbar-thumb { background: var(--terra); border-radius: 2px; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(61,31,18,0.96);
+    backdrop-filter: blur(12px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px;
+    height: 58px;
+    border-bottom: 1px solid rgba(196,96,58,0.3);
+  }
+  .nav-brand {
+    font-family: var(--font-display);
+    font-size: 17px;
+    color: var(--cream);
+    letter-spacing: 0.08em;
+  }
+  .nav-brand span { color: var(--terra); }
+  .nav-links {
+    display: flex; gap: 28px; list-style: none;
+  }
+  .nav-links a {
+    color: rgba(245,237,227,0.65);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--terra-light); }
+  .nav-badge {
+    background: var(--terra);
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    letter-spacing: 0.06em;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--brown-deep);
+    display: flex; flex-direction: column; justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 100px 60px 80px;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 40%, rgba(196,96,58,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 80% at 10% 80%, rgba(92,48,32,0.4) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; opacity: .04;
+    background-image:
+      linear-gradient(rgba(245,237,227,1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245,237,227,1) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-inner {
+    position: relative; z-index: 2;
+    max-width: 900px;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 12px;
+    color: var(--terra-light);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    opacity: 0; animation: fadeUp .6s .2s forwards;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 28px; height: 1px;
+    background: var(--terra-light);
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(44px, 6vw, 80px);
+    font-weight: 400;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 8px;
+    opacity: 0; animation: fadeUp .6s .35s forwards;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--terra-light);
+  }
+  .hero-subtitle {
+    color: rgba(245,237,227,0.5);
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    margin-bottom: 56px;
+    font-weight: 300;
+    opacity: 0; animation: fadeUp .6s .45s forwards;
+  }
+
+  /* Score counter */
+  .hero-score-block {
+    display: flex; align-items: flex-end; gap: 48px;
+    margin-bottom: 56px;
+    opacity: 0; animation: fadeUp .6s .55s forwards;
+  }
+  .score-big {
+    display: flex; align-items: baseline; gap: 8px;
+  }
+  .score-number {
+    font-family: var(--font-display);
+    font-size: 110px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--terra-light);
+    transition: all .05s;
+  }
+  .score-denom {
+    font-size: 36px;
+    color: rgba(245,237,227,0.3);
+    font-weight: 300;
+    margin-bottom: 8px;
+  }
+  .score-meta { display: flex; flex-direction: column; gap: 8px; padding-bottom: 12px; }
+  .score-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(245,237,227,0.4);
+  }
+  .score-status {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(196,96,58,0.15);
+    border: 1px solid rgba(196,96,58,0.3);
+    color: var(--terra-light);
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .status-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--terra-light);
+    animation: pulse 2s infinite;
+  }
+
+  /* Hero pills */
+  .hero-pills {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp .6s .65s forwards;
+  }
+  .pill {
+    display: flex; flex-direction: column;
+    padding: 14px 24px;
+    border: 1px solid rgba(245,237,227,0.12);
+    border-radius: 6px;
+    background: rgba(245,237,227,0.04);
+  }
+  .pill-label {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(245,237,227,0.35);
+    margin-bottom: 4px;
+  }
+  .pill-value {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--cream);
+  }
+
+  /* Scroll indicator */
+  .scroll-hint {
+    position: absolute; bottom: 36px; left: 60px;
+    display: flex; align-items: center; gap: 10px;
+    color: rgba(245,237,227,0.3);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0; animation: fadeUp .6s .9s forwards;
+  }
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, transparent, rgba(245,237,227,0.3));
+    animation: scrollDown 2s 1.5s infinite;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 80px 60px; }
+  .section-inner { max-width: 1060px; margin: 0 auto; }
+  .section-header {
+    display: flex; align-items: baseline; gap: 20px;
+    margin-bottom: 48px;
+  }
+  .section-num {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-style: italic;
+    color: var(--terra);
+    min-width: 28px;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 3.5vw, 42px);
+    font-weight: 400;
+    color: var(--brown-deep);
+    line-height: 1.15;
+  }
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--beige-dark), transparent);
+    margin-left: 24px;
+    margin-bottom: 6px;
+  }
+
+  /* ── SYNTHESE ── */
+  #synthese { background: var(--cream); }
+  .synth-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-bottom: 40px;
+  }
+  .synth-text {
+    color: var(--text-mid);
+    font-size: 15px;
+    line-height: 1.75;
+  }
+  .synth-text strong { color: var(--text-dark); font-weight: 600; }
+  .context-card {
+    background: var(--brown-deep);
+    border-radius: 10px;
+    padding: 32px;
+    color: var(--cream);
+    position: relative; overflow: hidden;
+  }
+  .context-card::before {
+    content: 'JÖRO KAFFÉ';
+    position: absolute; right: -12px; top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    font-family: var(--font-display);
+    font-size: 64px;
+    font-style: italic;
+    color: rgba(245,237,227,0.04);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .context-row {
+    display: flex; gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(245,237,227,0.1);
+  }
+  .context-row:last-child { border-bottom: none; }
+  .context-key {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--terra-light);
+    min-width: 110px;
+    padding-top: 1px;
+  }
+  .context-val {
+    font-size: 13px;
+    color: rgba(245,237,227,0.8);
+    line-height: 1.55;
+  }
+
+  /* ── SCORE RADAR (7 critères) ── */
+  #scores { background: var(--beige); }
+  .scores-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+  .score-card {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 28px;
+    border: 1px solid var(--beige-dark);
+    position: relative;
+    cursor: pointer;
+    transition: transform .25s, box-shadow .25s, border-color .25s;
+    overflow: hidden;
+  }
+  .score-card::before {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--indicator-color, var(--beige-dark));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .35s;
+  }
+  .score-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(61,31,18,0.12); }
+  .score-card:hover::before { transform: scaleX(1); }
+  .card-top {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    margin-bottom: 18px;
+  }
+  .card-critere {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-dark);
+    line-height: 1.3;
+    max-width: 160px;
+  }
+  .card-score-badge {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 500;
+    color: var(--badge-color, var(--text-dark));
+    line-height: 1;
+  }
+  .card-score-badge span { font-size: 13px; font-family: var(--font-body); font-weight: 300; color: var(--text-light); }
+  .card-bar-bg {
+    height: 4px;
+    background: var(--beige);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .card-bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: var(--indicator-color, var(--terra));
+    width: 0;
+    transition: width 1s cubic-bezier(.4,0,.2,1);
+  }
+  .card-level {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--badge-color);
+    margin-bottom: 10px;
+  }
+  .card-level::before {
+    content: '';
+    width: 5px; height: 5px; border-radius: 50%;
+    background: var(--badge-color);
+  }
+  .card-detail {
+    font-size: 12px;
+    color: var(--text-light);
+    line-height: 1.55;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .4s ease, margin-top .3s;
+  }
+  .score-card.open .card-detail {
+    max-height: 200px;
+    margin-top: 10px;
+  }
+  .card-toggle {
+    position: absolute; right: 18px; bottom: 18px;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--beige);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    color: var(--text-mid);
+    transition: transform .3s, background .2s;
+  }
+  .score-card.open .card-toggle { transform: rotate(45deg); background: var(--terra); color: white; }
+
+  /* Global bar */
+  .global-score-bar {
+    background: var(--brown-deep);
+    border-radius: 12px;
+    padding: 36px 40px;
+    display: flex; align-items: center; gap: 48px;
+  }
+  .gsb-left { flex-shrink: 0; }
+  .gsb-num {
+    font-family: var(--font-display);
+    font-size: 64px;
+    font-weight: 500;
+    color: var(--terra-light);
+    line-height: 1;
+  }
+  .gsb-label {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(245,237,227,0.4);
+    margin-top: 4px;
+  }
+  .gsb-right { flex: 1; }
+  .gsb-track {
+    height: 8px;
+    background: rgba(245,237,227,0.1);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .gsb-fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(to right, var(--terra), var(--terra-light));
+    border-radius: 4px;
+    transition: width 1.4s cubic-bezier(.4,0,.2,1) .3s;
+  }
+  .gsb-compare {
+    display: flex; gap: 32px;
+  }
+  .gsb-cmp {
+    font-size: 12px;
+    color: rgba(245,237,227,0.5);
+  }
+  .gsb-cmp strong { color: var(--cream); font-weight: 600; }
+
+  /* ── SOURCES ── */
+  #sources { background: var(--cream); }
+  .sources-table { width: 100%; border-collapse: collapse; }
+  .sources-table thead th {
+    background: var(--brown-deep);
+    color: var(--cream);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 14px 18px;
+    text-align: left;
+  }
+  .sources-table thead th:first-child { border-radius: 8px 0 0 0; }
+  .sources-table thead th:last-child { border-radius: 0 8px 0 0; }
+  .sources-table tbody tr {
+    border-bottom: 1px solid var(--beige);
+    transition: background .2s;
+  }
+  .sources-table tbody tr:hover { background: var(--beige); }
+  .sources-table td {
+    padding: 16px 18px;
+    font-size: 13px;
+    color: var(--text-mid);
+    vertical-align: top;
+  }
+  .sources-table td:first-child { font-weight: 600; color: var(--text-dark); }
+  .src-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: var(--beige);
+    color: var(--text-mid);
+  }
+  .badge-ok { background: rgba(80,160,100,0.12); color: #3a7a50; }
+  .badge-absent { background: rgba(196,96,58,0.12); color: #a03820; }
+  .badge-warn { background: rgba(200,160,40,0.14); color: #7a5c10; }
+
+  /* ── ANALYSE ── */
+  #analyse { background: var(--beige); }
+  .analyse-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .analyse-block {
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .analyse-block-header {
+    padding: 18px 24px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .analyse-block.fort .analyse-block-header { background: rgba(80,160,100,0.14); color: #3a7a50; }
+  .analyse-block.faible .analyse-block-header { background: rgba(196,96,58,0.14); color: #a03820; }
+  .analyse-items { background: var(--white); padding: 8px 0; }
+  .analyse-item {
+    display: flex; gap: 14px;
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--beige);
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .analyse-item:last-child { border-bottom: none; }
+  .analyse-item:hover { background: var(--cream); }
+  .ai-icon {
+    width: 32px; height: 32px; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .fort .ai-icon { background: rgba(80,160,100,0.1); }
+  .faible .ai-icon { background: rgba(196,96,58,0.1); }
+  .ai-content {}
+  .ai-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+  }
+  .ai-desc {
+    font-size: 12px;
+    color: var(--text-light);
+    line-height: 1.55;
+  }
+  .ai-score-chip {
+    margin-left: auto;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 4px;
+    flex-shrink: 0;
+    align-self: flex-start;
+    margin-top: 2px;
+  }
+  .fort .ai-score-chip { background: rgba(80,160,100,0.12); color: #3a7a50; }
+  .faible .ai-score-chip { background: rgba(196,96,58,0.12); color: #a03820; }
+
+  /* ── PLAN ACTION ── */
+  #plan { background: var(--cream); }
+  .actions-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 40px; }
+  .action-row {
+    display: grid;
+    grid-template-columns: 44px 1fr auto auto auto;
+    align-items: center;
+    gap: 20px;
+    background: var(--white);
+    border: 1px solid var(--beige-dark);
+    border-radius: 8px;
+    padding: 18px 24px;
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s, border-color .2s;
+    position: relative;
+  }
+  .action-row:hover {
+    transform: translateX(4px);
+    box-shadow: 0 4px 20px rgba(61,31,18,0.08);
+    border-color: var(--terra);
+  }
+  .action-num {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--brown-deep);
+    color: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .action-text { font-size: 13px; color: var(--text-dark); font-weight: 500; line-height: 1.4; }
+  .action-impact {
+    display: flex; gap: 2px;
+    color: var(--terra);
+    font-size: 13px;
+  }
+  .action-diff {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .diff-low { background: rgba(80,160,100,0.12); color: #3a7a50; }
+  .diff-mid { background: rgba(200,160,40,0.14); color: #7a5c10; }
+  .diff-high { background: rgba(196,96,58,0.12); color: #a03820; }
+  .action-delay {
+    font-size: 12px;
+    color: var(--text-light);
+    white-space: nowrap;
+    font-weight: 500;
+    min-width: 60px;
+    text-align: right;
+  }
+
+  /* Projection */
+  .projection-card {
+    background: var(--brown-deep);
+    border-radius: 12px;
+    padding: 48px;
+    display: flex; gap: 60px; align-items: center;
+    position: relative; overflow: hidden;
+  }
+  .projection-card::after {
+    content: '';
+    position: absolute; right: -40px; top: 50%;
+    transform: translateY(-50%);
+    width: 280px; height: 280px; border-radius: 50%;
+    border: 1px solid rgba(196,96,58,0.15);
+  }
+  .projection-card::before {
+    content: '';
+    position: absolute; right: 10px; top: 50%;
+    transform: translateY(-50%);
+    width: 180px; height: 180px; border-radius: 50%;
+    border: 1px solid rgba(196,96,58,0.1);
+  }
+  .proj-left { flex-shrink: 0; }
+  .proj-arrow {
+    display: flex; align-items: center; gap: 20px;
+  }
+  .proj-score {
+    font-family: var(--font-display);
+    font-size: 52px;
+    font-weight: 500;
+    line-height: 1;
+  }
+  .proj-from { color: rgba(245,237,227,0.35); font-style: italic; }
+  .proj-to { color: var(--terra-light); }
+  .proj-arrow-icon {
+    font-size: 28px;
+    color: rgba(196,96,58,0.4);
+  }
+  .proj-right {}
+  .proj-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--terra-light);
+    margin-bottom: 10px;
+  }
+  .proj-text {
+    font-size: 14px;
+    color: rgba(245,237,227,0.7);
+    line-height: 1.7;
+  }
+  .proj-text strong { color: var(--cream); }
+
+  /* ── CONCLUSION ── */
+  #conclusion { background: var(--beige); }
+  .conclu-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 32px;
+    margin-bottom: 40px;
+  }
+  .conclu-text { font-size: 15px; color: var(--text-mid); line-height: 1.8; }
+  .conclu-text strong { color: var(--text-dark); }
+  .levier-cards { display: flex; flex-direction: column; gap: 12px; }
+  .levier-card {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 20px 24px;
+    border-left: 3px solid var(--terra);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .levier-name { font-size: 13px; font-weight: 600; color: var(--text-dark); margin-bottom: 3px; }
+  .levier-sub { font-size: 12px; color: var(--text-light); }
+  .levier-gain {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--terra);
+    flex-shrink: 0;
+    margin-left: 20px;
+  }
+  .closing-quote {
+    background: var(--brown-deep);
+    border-radius: 12px;
+    padding: 48px;
+    text-align: center;
+    position: relative;
+  }
+  .closing-quote::before {
+    content: '"';
+    position: absolute; top: 20px; left: 44px;
+    font-family: var(--font-display);
+    font-size: 120px;
+    line-height: 1;
+    color: rgba(196,96,58,0.15);
+    font-style: italic;
+    pointer-events: none;
+  }
+  .closing-q-text {
+    font-family: var(--font-display);
+    font-size: clamp(18px, 2.5vw, 26px);
+    font-style: italic;
+    color: var(--cream);
+    line-height: 1.5;
+    max-width: 680px;
+    margin: 0 auto 20px;
+    position: relative;
+  }
+  .closing-q-sub {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(245,237,227,0.35);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--brown-deep);
+    padding: 40px 60px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid rgba(196,96,58,0.2);
+  }
+  .footer-brand {
+    font-family: var(--font-display);
+    font-size: 18px;
+    color: var(--cream);
+    font-style: italic;
+  }
+  .footer-brand span { color: var(--terra-light); }
+  .footer-meta { font-size: 11px; color: rgba(245,237,227,0.35); letter-spacing: 0.1em; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; }
+    50% { opacity: .4; }
+  }
+  @keyframes scrollDown {
+    0%,100% { opacity: 0; transform: scaleY(0); transform-origin: top; }
+    50% { opacity: 1; transform: scaleY(1); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+  .reveal-delay-1 { transition-delay: .1s; }
+  .reveal-delay-2 { transition-delay: .2s; }
+  .reveal-delay-3 { transition-delay: .3s; }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    section { padding: 60px 24px; }
+    .hero { padding: 90px 24px 60px; }
+    .synth-grid, .analyse-cols, .conclu-grid { grid-template-columns: 1fr; }
+    .action-row { grid-template-columns: 44px 1fr auto; }
+    .action-diff, .action-delay { display: none; }
+    .projection-card { flex-direction: column; gap: 32px; padding: 32px; }
+    .global-score-bar { flex-direction: column; gap: 24px; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Jöro <span>Kaffé</span> — Rapport GEO</div>
+  <ul class="nav-links">
+    <li><a href="#synthese">Synthèse</a></li>
+    <li><a href="#scores">Scores</a></li>
+    <li><a href="#sources">Sources</a></li>
+    <li><a href="#analyse">Analyse</a></li>
+    <li><a href="#plan">Plan d'action</a></li>
+    <li><a href="#conclusion">Conclusion</a></li>
+  </ul>
+  <div class="nav-badge">Mars 2026</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Rapport d'audit · Generative Engine Optimization</div>
+    <h1 class="hero-title">Visibilité <em>GEO</em><br>Jöro Kaffé</h1>
+    <p class="hero-subtitle">Coffee Shop & Coworking · Paris 9e · Secteur tiers-lieux premium</p>
+
+    <div class="hero-score-block">
+      <div class="score-big">
+        <div class="score-number" id="heroCounter">0</div>
+        <div class="score-denom">/ 100</div>
+      </div>
+      <div class="score-meta">
+        <div class="score-label">Score GEO Global</div>
+        <div class="score-status">
+          <span class="status-dot"></span>
+          Faible · Marque émergente, forte marge de progression
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-pills">
+      <div class="pill"><span class="pill-label">Secteur</span><span class="pill-value">Coffee Shop & Coworking</span></div>
+      <div class="pill"><span class="pill-label">Espace audité</span><span class="pill-value">1 lieu — Paris 9e</span></div>
+      <div class="pill"><span class="pill-label">IA testées</span><span class="pill-value">Claude · GPT · Perplexity</span></div>
+      <div class="pill"><span class="pill-label">Référence interne</span><span class="pill-value">Jöro Meeting · 58/100</span></div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    Découvrir le rapport
+  </div>
+</section>
+
+<!-- 1. SYNTHESE -->
+<section id="synthese">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-num">01</span>
+      <h2 class="section-title">Synthèse exécutive</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="synth-grid">
+      <div class="synth-text reveal reveal-delay-1">
+        <p>Ce rapport analyse la visibilité GEO <strong>(Generative Engine Optimization)</strong> de Jöro Kaffé sur le marché du coffee shop et du coworking à Paris — c'est-à-dire sa présence dans les réponses générées par les moteurs IA (Claude, ChatGPT, Perplexity).</p>
+        <br>
+        <p>Résultat : Jöro Kaffé obtient un score GEO de <strong>32/100 (Faible)</strong>. Cette note s'explique principalement par la <strong>jeunesse de la marque</strong> — ouverte le 18 juin 2025 — qui dispose encore d'une empreinte numérique limitée sur les sources tierces consultées par les IA.</p>
+        <br>
+        <p>Le positionnement <strong>« hospitality café + coworking design »</strong> est néanmoins cohérent et différenciant. Des actions concrètes et rapides permettraient d'atteindre un score de <strong>65–70+ dans les 6 prochains mois</strong>.</p>
+      </div>
+
+      <div class="context-card reveal reveal-delay-2">
+        <div class="context-row">
+          <span class="context-key">Adresse</span>
+          <span class="context-val">15bis rue Jean-Baptiste Pigalle, Paris 9e</span>
+        </div>
+        <div class="context-row">
+          <span class="context-key">Ouverture</span>
+          <span class="context-val">18 juin 2025</span>
+        </div>
+        <div class="context-row">
+          <span class="context-key">Services</span>
+          <span class="context-val">Café de spécialité · Coworking · Studio podcast · Restauration sucrée/salée</span>
+        </div>
+        <div class="context-row">
+          <span class="context-key">Partenaire café</span>
+          <span class="context-val">Café Dose Paris</span>
+        </div>
+        <div class="context-row">
+          <span class="context-key">Horaires</span>
+          <span class="context-val">Lundi – Samedi · 8h–18h</span>
+        </div>
+        <div class="context-row">
+          <span class="context-key">Groupe</span>
+          <span class="context-val">Asgard Group · 1% for the Planet</span>
+        </div>
+        <div class="context-row">
+          <span class="context-key">Positionnement</span>
+          <span class="context-val">Tiers-lieu premium — hospitalité hôtelière + café de spécialité + coworking design</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. SCORES -->
+<section id="scores">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Score GEO détaillé</h2>
+      <div class="section-line"></div>
+    </div>
+    <p class="reveal" style="color:var(--text-light);font-size:13px;margin-bottom:32px;">Cliquez sur chaque critère pour afficher le détail de l'évaluation.</p>
+
+    <div class="scores-grid" id="scoresGrid">
+      <!-- Injected by JS -->
+    </div>
+
+    <div class="global-score-bar reveal">
+      <div class="gsb-left">
+        <div class="gsb-num" id="gsbNum">32</div>
+        <div class="gsb-label">Score global / 100</div>
+      </div>
+      <div class="gsb-right">
+        <div class="gsb-track">
+          <div class="gsb-fill" id="gsbFill"></div>
+        </div>
+        <div class="gsb-compare">
+          <div class="gsb-cmp">Jöro Kaffé <strong>32/100</strong></div>
+          <div class="gsb-cmp">Jöro Meeting <strong>58/100</strong></div>
+          <div class="gsb-cmp">Objectif 6 mois <strong>65–70/100</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. SOURCES -->
+<section id="sources">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Preuves documentées</h2>
+      <div class="section-line"></div>
+    </div>
+    <p class="reveal" style="color:var(--text-light);font-size:13px;margin-bottom:32px;">Sources tierces vérifiées — ce sont exactement les sources consultées par les IA génératives pour construire leurs réponses.</p>
+
+    <div class="reveal">
+    <table class="sources-table">
+      <thead>
+        <tr>
+          <th>Source</th>
+          <th>Type</th>
+          <th>Citation / Mention</th>
+          <th>Statut</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>joro-space.fr</td>
+          <td><span class="src-tag">Site propriétaire</span></td>
+          <td>Article d'ouverture, pages Kaffé, blog coworking actif</td>
+          <td><span class="src-tag badge-ok">✓ Vérifié</span></td>
+        </tr>
+        <tr>
+          <td>asgard-group.fr</td>
+          <td><span class="src-tag">Groupe parent</span></td>
+          <td>Article ouverture Jöro Kaffé – juin 2025</td>
+          <td><span class="src-tag badge-ok">✓ Vérifié</span></td>
+        </tr>
+        <tr>
+          <td>Corner.inc</td>
+          <td><span class="src-tag">Annuaire tendance</span></td>
+          <td>Fiche lieu : « café de spécialité et brownies maison »</td>
+          <td><span class="src-tag badge-ok">✓ Vérifié</span></td>
+        </tr>
+        <tr>
+          <td>Infobel.com</td>
+          <td><span class="src-tag">Annuaire B2B</span></td>
+          <td>Fiche entreprise – coordonnées, activité</td>
+          <td><span class="src-tag badge-ok">✓ Vérifié</span></td>
+        </tr>
+        <tr>
+          <td>Pappers.fr</td>
+          <td><span class="src-tag">Registre légal</span></td>
+          <td>Société Jöro Kaffé, capital 5 000€, immatriculation avril 2025</td>
+          <td><span class="src-tag badge-ok">✓ Vérifié</span></td>
+        </tr>
+        <tr>
+          <td>WelcomeToTheJungle</td>
+          <td><span class="src-tag">Emploi</span></td>
+          <td>Offre Barista/Hôte – description positionnement hospitalité premium</td>
+          <td><span class="src-tag badge-ok">✓ Vérifié</span></td>
+        </tr>
+        <tr>
+          <td>Kactus.com</td>
+          <td><span class="src-tag">Plateforme événementielle</span></td>
+          <td>Absent – page Jöro Meeting Pigalle uniquement, Kaffé non listé</td>
+          <td><span class="src-tag badge-absent">✗ Absent</span></td>
+        </tr>
+        <tr>
+          <td>Google Maps</td>
+          <td><span class="src-tag">Fiche établissement</span></td>
+          <td>Non consolidé – à enrichir avec photos et avis clients</td>
+          <td><span class="src-tag badge-warn">⚠ À consolider</span></td>
+        </tr>
+        <tr>
+          <td>Time Out Paris</td>
+          <td><span class="src-tag">Presse lifestyle</span></td>
+          <td>Absent des sélections cafés design / coworking Paris</td>
+          <td><span class="src-tag badge-absent">✗ Absent</span></td>
+        </tr>
+        <tr>
+          <td>Le Bonbon / Eater</td>
+          <td><span class="src-tag">Presse lifestyle</span></td>
+          <td>Aucune mention recensée au moment de l'audit</td>
+          <td><span class="src-tag badge-absent">✗ Absent</span></td>
+        </tr>
+        <tr>
+          <td>Wikipedia / Wikidata</td>
+          <td><span class="src-tag">Encyclopédique</span></td>
+          <td>Pas de fiche Asgard Group ni Jöro Kaffé</td>
+          <td><span class="src-tag badge-absent">✗ Absent</span></td>
+        </tr>
+        <tr>
+          <td>Coworker.com / Yelp</td>
+          <td><span class="src-tag">Annuaire spécialisé</span></td>
+          <td>Non référencé sur les plateformes café & coworking clés</td>
+          <td><span class="src-tag badge-absent">✗ Absent</span></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- 4. ANALYSE -->
+<section id="analyse">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Analyse par dimension</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="analyse-cols">
+      <div class="analyse-block fort reveal reveal-delay-1">
+        <div class="analyse-block-header">✦ Points forts — score ≥ 65</div>
+        <div class="analyse-items">
+          <div class="analyse-item">
+            <div class="ai-icon">☕</div>
+            <div class="ai-content">
+              <div class="ai-title">Cohérence de positionnement</div>
+              <div class="ai-desc">Le message « hospitalité premium + café de spécialité + coworking design » est uniforme sur tous les supports propriétaires. Quand plusieurs sources convergent, l'IA reprend le positionnement avec confiance.</div>
+            </div>
+            <div class="ai-score-chip">70/100</div>
+          </div>
+          <div class="analyse-item">
+            <div class="ai-icon">🤝</div>
+            <div class="ai-content">
+              <div class="ai-title">Partenariat Café Dose</div>
+              <div class="ai-desc">La collaboration avec Café Dose Paris est un signal de qualité bien valorisé, crédibilisant l'offre café de spécialité auprès des sources IA qui indexent les références du secteur.</div>
+            </div>
+            <div class="ai-score-chip">65/100</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="analyse-block faible reveal reveal-delay-2">
+        <div class="analyse-block-header">△ Axes d'amélioration — score &lt; 55</div>
+        <div class="analyse-items">
+          <div class="analyse-item">
+            <div class="ai-icon">📰</div>
+            <div class="ai-content">
+              <div class="ai-title">Couverture presse spécialisée</div>
+              <div class="ai-desc">Aucune mention sur Time Out Paris, Le Bonbon, Eater Paris. Ces médias ont une forte autorité de domaine et sont indexés en priorité par les IA. C'est le levier n°1.</div>
+            </div>
+            <div class="ai-score-chip">15/100</div>
+          </div>
+          <div class="analyse-item">
+            <div class="ai-icon">🗂️</div>
+            <div class="ai-content">
+              <div class="ai-title">Présence plateformes tierces</div>
+              <div class="ai-desc">Seulement 3 sources tierces significatives. Coworker.com, Yelp, Foursquare, plateformes café de spécialité — toutes absentes. Or ces plateformes sont les premières consultées par les IA.</div>
+            </div>
+            <div class="ai-score-chip">40/100</div>
+          </div>
+          <div class="analyse-item">
+            <div class="ai-icon">🏆</div>
+            <div class="ai-content">
+              <div class="ai-title">Classements sectoriels</div>
+              <div class="ai-desc">Totalement absent des guides (meilleurs coffee shops Paris, palmarès tiers-lieux RSE). Les IA utilisent massivement ces classements — levier le plus sous-exploité.</div>
+            </div>
+            <div class="ai-score-chip">10/100</div>
+          </div>
+          <div class="analyse-item">
+            <div class="ai-icon">📖</div>
+            <div class="ai-content">
+              <div class="ai-title">Présence encyclopédique</div>
+              <div class="ai-desc">Pas de fiche Wikipedia ni Wikidata. Ces sources sont consultées en priorité par ChatGPT et Perplexity pour établir la légitimité d'une entité.</div>
+            </div>
+            <div class="ai-score-chip">10/100</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. PLAN D'ACTION -->
+<section id="plan">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-num">05</span>
+      <h2 class="section-title">Plan d'action — Objectif 65/100</h2>
+      <div class="section-line"></div>
+    </div>
+    <p class="reveal" style="color:var(--text-light);font-size:13px;margin-bottom:32px;">Actions prioritaires classées par impact GEO et facilité de mise en œuvre.</p>
+
+    <div class="actions-list reveal">
+      <div class="action-row">
+        <div class="action-num">1</div>
+        <div class="action-text">Référencement plateformes café spécialisées — Coworker.com, Yelp, Foursquare, Specialty Coffee Association</div>
+        <div class="action-impact">★★★★★</div>
+        <div class="action-diff diff-low">Facile</div>
+        <div class="action-delay">1–2 sem.</div>
+      </div>
+      <div class="action-row">
+        <div class="action-num">2</div>
+        <div class="action-text">Articles presse lifestyle & culture — Time Out Paris, Le Bonbon, Eater Paris, Télérama Sortir</div>
+        <div class="action-impact">★★★★★</div>
+        <div class="action-diff diff-mid">Moyenne</div>
+        <div class="action-delay">2–4 mois</div>
+      </div>
+      <div class="action-row">
+        <div class="action-num">3</div>
+        <div class="action-text">Consolider fiche Google Business — photos HD, catégories, avis clients, réponses aux avis</div>
+        <div class="action-impact">★★★★</div>
+        <div class="action-diff diff-low">Facile</div>
+        <div class="action-delay">1 sem.</div>
+      </div>
+      <div class="action-row">
+        <div class="action-num">4</div>
+        <div class="action-text">Balisage Schema.org LocalBusiness / CafeOrCoffeeShop sur joro-space.fr</div>
+        <div class="action-impact">★★★★</div>
+        <div class="action-diff diff-low">Facile</div>
+        <div class="action-delay">1–2 sem.</div>
+      </div>
+      <div class="action-row">
+        <div class="action-num">5</div>
+        <div class="action-text">Création fiche Wikipedia — Asgard Group avec mention Jöro Kaffé comme actif</div>
+        <div class="action-impact">★★★★</div>
+        <div class="action-diff diff-high">Élevée</div>
+        <div class="action-delay">2–4 mois</div>
+      </div>
+      <div class="action-row">
+        <div class="action-num">6</div>
+        <div class="action-text">Intégration guides coworking Paris — Coworker.com, Deskpass, NextDoor, Nomad List</div>
+        <div class="action-impact">★★★</div>
+        <div class="action-diff diff-low">Facile</div>
+        <div class="action-delay">2–3 sem.</div>
+      </div>
+      <div class="action-row">
+        <div class="action-num">7</div>
+        <div class="action-text">Tribunes / interviews fondateur — café de spécialité, tiers-lieux, hospitalité premium</div>
+        <div class="action-impact">★★★</div>
+        <div class="action-diff diff-low">Facile</div>
+        <div class="action-delay">1–3 mois</div>
+      </div>
+      <div class="action-row">
+        <div class="action-num">8</div>
+        <div class="action-text">Campagne UGC — avis clients Google + contenus Instagram & TikTok authentiques</div>
+        <div class="action-impact">★★★</div>
+        <div class="action-diff diff-low">Facile</div>
+        <div class="action-delay">Continu</div>
+      </div>
+    </div>
+
+    <div class="projection-card reveal">
+      <div class="proj-left">
+        <div class="proj-arrow">
+          <div class="proj-score proj-from">32</div>
+          <div class="proj-arrow-icon">→</div>
+          <div class="proj-score proj-to">65–70</div>
+        </div>
+      </div>
+      <div class="proj-right">
+        <div class="proj-title">Projection à 6 mois</div>
+        <div class="proj-text">
+          En exécutant les actions <strong>1 à 5</strong>, le score GEO passerait de <strong>32/100</strong> à un objectif de <strong>65–70/100 (Bon)</strong>, assurant une présence croissante dans les réponses IA sur le segment coffee shop design & coworking premium à Paris.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. CONCLUSION -->
+<section id="conclusion">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-num">06</span>
+      <h2 class="section-title">Conclusion</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="conclu-grid">
+      <div class="conclu-text reveal reveal-delay-1">
+        <p>Jöro Kaffé est une marque très récente (ouverte en juin 2025) dont la faiblesse du score GEO actuel <strong>(32/100)</strong> est davantage liée à sa jeunesse qu'à un manque de positionnement.</p>
+        <br>
+        <p>Le concept — <strong>tiers-lieu premium à la croisée du café de spécialité, du coworking design et de l'hospitalité urbaine</strong> — est différenciant et porteur sur un marché parisien en pleine mutation.</p>
+        <br>
+        <p>Comparé à Jöro Meeting (58/100), Jöro Kaffé accuse un retard de <strong>26 points</strong> principalement dû à l'absence de couverture presse lifestyle/café et au manque de référencement sur les plateformes spécialisées.</p>
+      </div>
+
+      <div class="levier-cards reveal reveal-delay-2">
+        <div class="levier-card">
+          <div>
+            <div class="levier-name">Plateformes café & coworking</div>
+            <div class="levier-sub">Coworker.com · Time Out · Yelp · Foursquare</div>
+          </div>
+          <div class="levier-gain">+10 à +12 pts</div>
+        </div>
+        <div class="levier-card">
+          <div>
+            <div class="levier-name">Couverture presse lifestyle & spécialité café</div>
+            <div class="levier-sub">Time Out Paris · Le Bonbon · Eater Paris</div>
+          </div>
+          <div class="levier-gain">+8 à +12 pts</div>
+        </div>
+        <div class="levier-card">
+          <div>
+            <div class="levier-name">Google Business + Schema.org</div>
+            <div class="levier-sub">Quick win — délai : 1 semaine</div>
+          </div>
+          <div class="levier-gain">+5 à +8 pts</div>
+        </div>
+        <div class="levier-card">
+          <div>
+            <div class="levier-name">Wikipedia / Wikidata (Asgard Group)</div>
+            <div class="levier-sub">Légitimité encyclopédique ChatGPT & Perplexity</div>
+          </div>
+          <div class="levier-gain">+5 à +8 pts</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="closing-quote reveal">
+      <div class="closing-q-text">Le GEO est le nouveau SEO. Jöro Kaffé a tous les ingrédients pour s'imposer comme la référence hospitality-café-coworking dans les réponses IA d'ici 12 mois.</div>
+      <div class="closing-q-sub">Rapport généré le 11 mars 2026 · Données vérifiées par recherche web · Document confidentiel</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Jöro <span>Kaffé</span></div>
+  <div class="footer-meta">15bis rue Jean-Baptiste Pigalle · Paris 9e · www.joro-space.fr</div>
+  <div class="footer-meta">© Jöro · Asgard Group · 2026</div>
+</footer>
+
+<script>
+  // Score data
+  const scores = [
+    {
+      critere: "Présence sources tierces",
+      score: 40,
+      level: "Faible",
+      detail: "Seulement 3 sources tierces significatives : Corner.inc, Infobel, joro-space.fr. Les plateformes clés (Coworker.com, Yelp, Foursquare) sont absentes.",
+      color: "#C4603A",
+      badgeColor: "#a03820"
+    },
+    {
+      critere: "Qualité des citations",
+      score: 50,
+      level: "Moyen",
+      detail: "Termes valorisants recensés : « chaleureux », « hospitalité », « café de spécialité », « coworking design ». Formulations encore peu reprises par les IA faute de volume.",
+      color: "#D4905A",
+      badgeColor: "#7a5010"
+    },
+    {
+      critere: "Classements & études",
+      score: 10,
+      level: "Faible",
+      detail: "Totalement absent des guides (meilleurs coffee shops Paris, palmarès tiers-lieux RSE, sélections coworking). Les IA utilisent massivement ces classements.",
+      color: "#C4603A",
+      badgeColor: "#a03820"
+    },
+    {
+      critere: "Cohérence positionnement",
+      score: 70,
+      level: "Bon",
+      detail: "Message « hospitalité premium + café de spécialité + coworking design + RSE » constant sur tous les supports. C'est le signal le plus fort pour les IA.",
+      color: "#5AA07A",
+      badgeColor: "#3a7a50"
+    },
+    {
+      critere: "Couverture presse",
+      score: 15,
+      level: "Faible",
+      detail: "Aucune mention sur Time Out Paris, Le Bonbon, Eater Paris, Télérama Sortir. Ces médias ont une forte autorité de domaine — levier numéro 1.",
+      color: "#C4603A",
+      badgeColor: "#a03820"
+    },
+    {
+      critere: "Présence encyclopédique",
+      score: 10,
+      level: "Faible",
+      detail: "Pas de fiche Wikipedia ni Wikidata. Consultées en priorité par ChatGPT et Perplexity pour établir la légitimité d'une entité.",
+      color: "#C4603A",
+      badgeColor: "#a03820"
+    },
+    {
+      critere: "Données structurées",
+      score: 30,
+      level: "Faible",
+      detail: "Google Business à consolider (photos, catégories, avis). Schema.org CafeOrCoffeeShop absent sur joro-space.fr. Pas de Knowledge Panel Google.",
+      color: "#C4603A",
+      badgeColor: "#a03820"
+    }
+  ];
+
+  // Build score cards
+  const grid = document.getElementById('scoresGrid');
+  scores.forEach((s, i) => {
+    const levelEmoji = s.level === 'Excellent' ? '✦' : s.level === 'Bon' ? '◉' : s.level === 'Moyen' ? '◎' : '○';
+    const card = document.createElement('div');
+    card.className = 'score-card reveal';
+    card.style.setProperty('--indicator-color', s.color);
+    card.style.setProperty('--badge-color', s.badgeColor);
+    card.style.transitionDelay = `${i * 0.07}s`;
+    card.innerHTML = `
+      <div class="card-top">
+        <div class="card-critere">${s.critere}</div>
+        <div class="card-score-badge" style="color:${s.badgeColor}">${s.score}<span>/100</span></div>
+      </div>
+      <div class="card-bar-bg">
+        <div class="card-bar-fill" data-target="${s.score}" style="background:${s.color}"></div>
+      </div>
+      <div class="card-level" style="color:${s.badgeColor}">${s.level}</div>
+      <div class="card-detail">${s.detail}</div>
+      <div class="card-toggle">+</div>
+    `;
+    card.addEventListener('click', () => {
+      card.classList.toggle('open');
+    });
+    grid.appendChild(card);
+  });
+
+  // Hero counter animation
+  function animateCounter(el, target, duration = 1800) {
+    let start = null;
+    const step = (timestamp) => {
+      if (!start) start = timestamp;
+      const progress = Math.min((timestamp - start) / duration, 1);
+      const ease = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.floor(ease * target);
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  // Intersection observer for reveals
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        // Animate bar fills
+        entry.target.querySelectorAll('.card-bar-fill').forEach(bar => {
+          setTimeout(() => {
+            bar.style.width = bar.dataset.target + '%';
+          }, 200);
+        });
+        // Global score bar
+        if (entry.target.classList.contains('global-score-bar') || entry.target.querySelector('#gsbFill')) {
+          setTimeout(() => {
+            const fill = document.getElementById('gsbFill');
+            if (fill) fill.style.width = '32%';
+          }, 400);
+        }
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Start hero counter after load
+  window.addEventListener('load', () => {
+    setTimeout(() => animateCounter(document.getElementById('heroCounter'), 32, 1600), 800);
+  });
+
+  // Nav active link on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 80) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current
+        ? 'var(--terra-light)'
+        : 'rgba(245,237,227,0.55)';
+    });
+  }, { passive: true });
+</script>
+</body>
+</html>
